@@ -9,3 +9,10 @@ Thumbs.db
 private/
 local/
 *.log
+
+# Generated project data and local review bundles
+项目素材索引/
+tmp/
+review-*/
+visual.json
+handoff.md

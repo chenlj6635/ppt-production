@@ -52,7 +52,7 @@ def shape(element):
                           for p in element.findall('.//a:p', NS)),
         'transform_emu': coordinates,
         'explicit_font_pts': sorted({int(x.get('sz')) / 100
-                                    for x in element.iter() if x.get('sz')}),
+                                    for x in element.iter() if tag(x) in ('rPr', 'defRPr', 'endParaRPr') and x.get('sz','').isdigit()}),
         'image_rids': [x.get('{' + NS['r'] + '}embed')
                       for x in element.findall('.//a:blip', NS)],
         'children': [shape(x) for x in element if tag(x) in SHAPE_TAGS],
