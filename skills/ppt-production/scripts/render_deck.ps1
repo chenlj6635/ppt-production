@@ -19,7 +19,7 @@ if (-not $OutDir) { $OutDir = Join-Path (Split-Path -Parent $Pptx) 'render' }
 if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
 $OutDir = [IO.Path]::GetFullPath($OutDir)
 if ($OutDir.TrimEnd('\','/') -eq (Split-Path -Parent $Pptx).TrimEnd('\','/')) { throw '输出目录必须与源文件目录不同。' }
-if ($Dpi -le 0 -or @($Pages | Where-Object { $_ -le 0 }).Count -gt 0) { throw 'Dpi 和页号必须为正数。' }
+if ($Dpi -le 0 -or ($Pages -and @($Pages | Where-Object { $_ -le 0 }).Count -gt 0)) { throw 'Dpi 和页号必须为正数。' }
 
 $pdf = Join-Path $OutDir ([IO.Path]::GetFileNameWithoutExtension($Pptx) + '.pdf')
 if (Test-Path -LiteralPath $pdf) { Remove-Item -LiteralPath $pdf -Force }

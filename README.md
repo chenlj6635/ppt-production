@@ -7,6 +7,21 @@
 这是一份可安装的 Agent Skill，包含中文制作规范、13 页可编辑结构素材、按用途检索的图库，以及 PPTX 字号/布局辅助审计和素材一致性检查工具。
 
 
+## v0.2.0 · 从选材到修订
+
+简单修改直接做。普通页面先说明素材和排版再继续。新增关键科研页、改变叙事或重组证据时，先讨论核心结论、内容取舍、证据来源、页面逻辑与空间布局。新汇报一次确认大纲和关键页后批量制作。用户已给定方案时直接执行。
+
+- [更新记录](CHANGELOG.md) · [修订与验收示例](skills/ppt-production/references/incremental-review.md)
+- 在仓库根目录安装依赖后，可对自己的项目运行以下命令。把 `work` 换成要索引的演示文稿目录。
+
+```sh
+python skills/ppt-production/scripts/project_index.py build work
+python skills/ppt-production/scripts/project_index.py find work "mechanism"
+python skills/ppt-production/scripts/ppt.py inspect work/report.pptx --pages 3
+```
+
+浏览器可打开项目下的 `PPT/项目素材索引/项目素材检索.html`。点击缩略图能查看相同图片的出处。索引包含文件名、页面文字、DOI 与未裁剪的图片缩略图，请在本地使用。仅在需要时建立索引，首次运行会扫描指定目录下的 PPTX。
+
 ## 核心方法
 
 
@@ -44,7 +59,7 @@
 python skills/ppt-production/scripts/pptx_audit.py .\deck.pptx --min-pt 20
 ```
 
-脚本退出码 0 只代表没发现明确违规，不等于视觉验收通过；交付前必须逐页读图。
+静态审计后仍需读图。新稿和定稿整本检查，局部修订可依据可信回执打开目标页、变化页及邻页。
 
 
 ## 安装和使用
@@ -80,7 +95,7 @@ Copy-Item -LiteralPath '.\skills\ppt-production' -Destination $target -Recurse
 ## 工具与依赖
 
 
-只读取技能和素材不需要 Python。执行工具使用 Python 3.10+；`requirements.txt` 包含原生 PPTX、资料提取和嵌入图表数据需要的依赖。素材索引、图库生成与一致性检查仅依赖 Python 标准库。
+只读取技能和素材不需要 Python。执行工具使用 Python 3.10+；`requirements.txt` 包含原生 PPTX、资料提取和嵌入图表数据需要的依赖。内置版式库的索引与校验仅需标准库。项目图文检索需 Pillow。运行 `ppt.py preview` 另需 PowerShell 7、可用的演示引擎及 Poppler，可用 `--tool` 指定 `pdftoppm`。
 
 同一个 `ppt-production` 入口现在覆盖资料提取、内容策划、项目设计规范、页面制作、静态检查和渲染验收。使用说明见 [全流程](skills/ppt-production/references/production-workflow.md)、[原生对象制作](skills/ppt-production/references/native-authoring.md) 和 [模板复用维度](skills/ppt-production/references/template-layers.md)。项目风格约束持续生效，不继承转换引擎的设计主题。
 
